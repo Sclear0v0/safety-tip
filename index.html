@@ -15,35 +15,37 @@
     width: 100%; height: 100%;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: 6vw; padding: 8vw;
+    gap: 6vw; padding: 6vw;
   }
   .line {
     color: #fff;
     font-weight: 900;
-    font-size: 11vw;
-    line-height: 1.35;
+    line-height: 1.3;
     text-align: center;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
     text-shadow: 0 4px 18px rgba(0,0,0,.5);
   }
   .line .hl { color: #ffd23f; }
-  .badge {
-    margin-top: 2vw;
-    color: #ff6b6b;
-    font-size: 5vw;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    border: 2px solid #ff6b6b;
-    border-radius: 999px;
-    padding: 1.5vw 5vw;
-  }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="line">陌生链接<span class="hl">不要点</span></div>
     <div class="line">陌生二维码<span class="hl">不要扫</span></div>
-    <div class="badge">谨防电信诈骗</div>
   </div>
+  <script>
+    function fitText() {
+      var wrap = document.querySelector('.wrap');
+      var avail = wrap.clientWidth - 4;
+      var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
+      var maxLen = Math.max.apply(null, lines.map(function (l) { return l.innerText.length; }));
+      var px = Math.floor(avail / maxLen * 0.96);
+      px = Math.min(px, 130);
+      lines.forEach(function (l) { l.style.fontSize = px + 'px'; });
+    }
+    window.addEventListener('load', fitText);
+    window.addEventListener('resize', fitText);
+  </script>
 </body>
 </html>
