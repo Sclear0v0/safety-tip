@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>安全提示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #1a1a1a;
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  .wrap {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6vw; padding: 8vw;
+  }
+  .line {
+    color: #fff;
+    font-weight: 900;
+    font-size: 11vw;
+    line-height: 1.35;
+    text-align: center;
+    letter-spacing: 0.06em;
+    text-shadow: 0 4px 18px rgba(0,0,0,.5);
+  }
+  .line .hl { color: #ffd23f; }
+  .badge {
+    margin-top: 2vw;
+    color: #ff6b6b;
+    font-size: 5vw;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    border: 2px solid #ff6b6b;
+    border-radius: 999px;
+    padding: 1.5vw 5vw;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="line">陌生链接<span class="hl">不要点</span></div>
+    <div class="line">陌生二维码<span class="hl">不要扫</span></div>
+    <div class="badge">谨防电信诈骗</div>
+  </div>
+</body>
+</html>
